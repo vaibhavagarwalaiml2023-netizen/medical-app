@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Generating Report - Health Companion{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-magic"></i> Generating Your Report</h1>
+        <p>Our AI is analyzing your questionnaire...</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div id="report-generator" data-questionnaire-id="{{ questionnaire_id }}" class="card">
+                <div class="card-body text-center py-5">
+                    <div class="spinner-container">
+                        <div class="spinner-border spinner-border-lg mb-3" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        
+                        <h4 class="mt-4">Creating Your Personalized Report</h4>
+                        <p class="text-muted">This may take a minute. Please don't close this page.</p>
+                        
+                        <div class="progress mt-4" style="height: 10px;">
+                            <div id="generation-progress" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        
+                        <div id="generation-error" class="mt-4"></div>
+                        
+                        <div class="mt-4 p-4 bg-light rounded">
+                            <h6>What We're Analyzing:</h6>
+                            <ul class="list-unstyled small text-start">
+                                <li><i class="fas fa-check text-success"></i> Your medical condition</li>
+                                <li><i class="fas fa-check text-success"></i> Dietary preferences and allergies</li>
+                                <li><i class="fas fa-check text-success"></i> Exercise capacity and lifestyle</li>
+                                <li><i class="fas fa-check text-success"></i> Current symptoms and medications</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

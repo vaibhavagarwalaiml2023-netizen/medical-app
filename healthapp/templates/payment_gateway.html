@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Gateway - Health Companion{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-lock"></i> Secure Payment</h1>
+        <p>Complete your payment securely</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">Payment Details</h5>
+                    
+                    <table class="table table-sm mb-4">
+                        <tr>
+                            <td><strong>Plan</strong></td>
+                            <td class="text-end">{{ tier|title }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Amount</strong></td>
+                            <td class="text-end"><strong>{{ amount_display }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Email</strong></td>
+                            <td class="text-end">{{ user_email }}</td>
+                        </tr>
+                    </table>
+
+                    <!-- Demo Payment Mode (Default) -->
+                    <div class="alert alert-info mb-4">
+                        <strong><i class="fas fa-flask"></i> Demo Mode</strong><br>
+                        Payment is simulated. Click button to activate subscription.
+                    </div>
+
+                    <form method="POST" id="payment-form" action="">
+                        {% csrf_token %}
+                        <input type="hidden" name="demo_payment" value="1">
+                        
+                        <button type="submit" class="btn btn-success w-100 btn-lg mb-3" id="pay-button">
+                            <i class="fas fa-check-circle"></i> Confirm {{ amount_display }} Payment
+                        </button>
+                    </form>
+
+                    <a href="{% url 'payment' %}" class="btn btn-secondary w-100">
+                        <i class="fas fa-arrow-left"></i> Back to Plans
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="alert alert-success mt-4">
+                <strong><i class="fas fa-info-circle"></i> How It Works</strong><br>
+                Click the Confirm button above to activate your subscription instantly.<br>
+                You'll be redirected to a confirmation page upon success.
+            </div>
+
+            <div class="alert alert-warning mt-3">
+                <strong>Ready for Real Payments?</strong><br>
+                Contact support to add your Razorpay API keys for real payment processing.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var form = document.getElementById('payment-form');
+    var button = document.getElementById('pay-button');
+    
+    if (form && button) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Disable button and show loading
+            button.disabled = true;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            // Submit form after short delay
+            setTimeout(function() {
+                form.submit();
+            }, 800);
+        });
+    }
+});
+</script>
+
+{% endblock %}

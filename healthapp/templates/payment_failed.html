@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Failed - Health Companion{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-danger">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-exclamation-circle text-danger" style="font-size: 4rem;"></i>
+                    <h2 class="mt-4 text-danger">Payment Failed</h2>
+                    <p class="lead text-muted">Unfortunately, your payment could not be processed.</p>
+                    
+                    <div class="alert alert-danger mt-4">
+                        <p class="mb-0">Please check your card details and try again. If the issue persists, contact our support team.</p>
+                    </div>
+
+                    <div class="mt-4 d-grid gap-2">
+                        <a href="{% url 'payment' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-redo"></i> Try Again
+                        </a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h6 class="text-muted mb-3">Possible Reasons:</h6>
+                    <ul class="list-unstyled small text-muted text-start">
+                        <li><i class="fas fa-times-circle text-danger"></i> Insufficient card balance</li>
+                        <li><i class="fas fa-times-circle text-danger"></i> Incorrect card details</li>
+                        <li><i class="fas fa-times-circle text-danger"></i> Card expired or blocked</li>
+                        <li><i class="fas fa-times-circle text-danger"></i> Network timeout</li>
+                        <li><i class="fas fa-times-circle text-danger"></i> Payment limit exceeded</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert alert-warning mt-4">
+                <strong><i class="fas fa-headset"></i> Need Help?</strong><br>
+                Contact our support team: <strong>support@healthcompanion.in</strong><br>
+                Phone: <strong>1-800-HEALTH-1</strong>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

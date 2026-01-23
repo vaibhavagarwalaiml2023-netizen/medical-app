@@ -140,12 +140,12 @@ def authenticate_user(email, password):
 def get_ai_recommendation(health_profile, questionnaire_data):
     """Get AI recommendations using Google Gemini API"""
     try:
-        api_key = st.secrets.get("GEMINI_API_KEY", "")
-        if not api_key:
-            return "Please configure GEMINI_API_KEY in Streamlit secrets"
+        if "GEMINI_API_KEY" not in st.secrets:
+            return "⚠️ Please configure GEMINI_API_KEY in Streamlit Cloud Secrets"
         
+        api_key = st.secrets["GEMINI_API_KEY"]
         genai.configure(api_key=api_key)
-        model = genai.GenerativeModel('gemini-pro')
+        model = genai.GenerativeModel('gemini-1.5-flash')
         
         prompt = f"""
         You are a professional health advisor. Based on the following patient profile and questionnaire responses,
